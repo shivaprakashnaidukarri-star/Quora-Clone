@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="logo">quora</div>
+
+        <input type="text" placeholder="Search..." class="search">
+
+        <div class="auth-buttons">
+            <button class="login">Login</button>
+            <button class="signup">Sign Up</button>
+        </div>
+    </div>
+
+    <div class="modal" id="loginBox">
+        <div class="modal-content">
+            <h2>Login</h2>
+            <input type="text" placeholder="Email">
+            <input type="password" placeholder="Password">
+            <button>Login</button>
+        </div>
+    </div>
+
+    <div class="modal" id="signupBox">
+        <div class="modal-content">
+            <h2>Create Account</h2>
+            <input type="text" placeholder="Name">
+            <input type="text" placeholder="Email">
+            <input type="password" placeholder="Password">
+            <button>Sign Up</button>
+        </div>
+    </div>
+
+    <div class="layout">
+
+
+        <div class="left">
+            <p>Home</p>
+            <p>Following</p>
+            <p>Answers</p>
+            <p>Spaces</p>
+        </div>
+
+
+        <div class="middle">
+
+            <div class="question-box">
+                <input type="text" placeholder="What do you want to ask?">
+            </div>
+
+            <div class="post">
+                <h3>Why is CSS so weird sometimes?</h3>
+                <p>Because browsers behave differently and specificity rules can get confusing...</p>
+                <div class="btns">
+                    <span>▲ Upvote</span>
+                    <span>💬 Answer</span>
+                    <span>↗ Share</span>
+                </div>
+            </div>
+
+            <div class="post">
+                <h3>Best way to learn HTML?</h3>
+                <p>Build small projects. Don't just watch tutorials.</p>
+                <div class="btns">
+                    <span>▲ Upvote</span>
+                    <span>💬 Answer</span>
+                    <span>↗ Share</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="right">
+            <h4>Trending</h4>
+            <p>#WebDev</p>
+            <p>#AI</p>
+            <p>#Startups</p>
+        </div>
+
+    </div>
+
+    <script>
+
+        const loginBtn = document.querySelector('.login');
+        const signupBtn = document.querySelector('.signup');
+        const loginBox = document.getElementById('loginBox');
+        const signupBox = document.getElementById('signupBox');
+
+        loginBtn.onclick = () => {
+            loginBox.style.display = 'flex';
+        }
+
+        signupBtn.onclick = () => {
+            signupBox.style.display = 'flex';
+        }
+
+        window.onclick = (e) => {
+            if (e.target === loginBox) loginBox.style.display = 'none';
+            if (e.target === signupBox) signupBox.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
